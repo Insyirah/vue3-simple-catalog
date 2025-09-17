@@ -16,7 +16,7 @@ export default{
     const products = ref([]);
     const categories = ref([]);
 
-    let selectedCategory = ref('');
+    let selectedCategory = ref('All');
     const searchKeyword = ref('');
 
     onMounted(async() => {
