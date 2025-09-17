@@ -1,68 +1,93 @@
-<script setup>
+<script>
 import axios from "axios";
 import {ref,onMounted, computed} from 'vue';
 import Navbar from "./components/layouts/Navbar.vue";
+import ProductCard from "./components/layouts/ProductCard.vue";
+import Footer from "./components/layouts/Footer.vue";
 
-const searchQuery = ref('');
-const filteredProducts = ref([]);
+export default{
+  name:'App',
+  components:{
+    ProductCard,
+    Navbar,
+    Footer
+  },
 
-// API data
-const products = ref([]);
+  setup() {
 
-onMounted(async() => {
-// Fetch product
-const res = await axios.get("https://fakestoreapi.com/products");
-products.value = await res.data;
+    // API data
+    const products = ref([]);
+    const categories = ref([]);
 
+    let selectedCategory = ref('All');
 
-const filteredProducts = computed(()=>{
+    onMounted(async() => {
+      // Fetch product
+      const resProducts = await axios.get("https://fakestoreapi.com/products");
+      products.value = await resProducts.data;
 
-  let list = [...products.value]
+      //Fetch categories
+      const resCategories = await axios.get("https://fakestoreapi.com/products/categories");
+      categories.value = await ['All',...resCategories.data];
+    })
 
-  if(searchQuery){
-    const search = searchQuery.toLowerCase();
-    list = list.filter((p) => p.title.toLowerCase().include(search))
+    function selectCategory(category) {
+      selectedCategory.value = category;
+    }
+
+    return {
+      products,
+      categories,
+      selectedCategory,
+      selectCategory
+    }
+
   }
-
-  return list;
-
-
-})
-
-return{
-  filteredProducts
 }
-  
-})
+
+
+
 
 
 </script>
 
 <template>
-  <Navbar/>
+  <Navbar />
   <div class="min-h-screen bg-slate-50 p-6 ">
       <div class="mx-auto px-4">
-       <!-- Product Grid -->
-      <div class="text-xl text-primary border-l-8 border-primary p-2 mb-4 font-bold">Featured Products</div>
-      <div
-        class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-      >
-        <div v-for="product in products"
-        class="bg-white hover:shadow-md transition">
-          <img class="w-full h-40 object-cover mb-4"
-            :src="product.image"
-          />
-          <div class="p-4">
-            <h2 class="text-lg font-semibold line-clamp-1">{{product.title}}</h2>
-          <p class="text-gray-600 text-sm mb-2 line-clamp-2">{{ product.description }}</p>
-            <span class="text-primary font-bold">RM{{ product.price }}</span>
-          </div>
-        
+        <div class="relative mb-6">
+          <div class="absolute left-3 top-2"> <i class="fa fa-search text-primary " aria-hidden="true"></i></div>
+            <input type="text"  placeholder="Search products..."
+              class="w-full rounded-lg border pl-10 py-2 text-sm focus:outline-none focus:shadow-lg focus:shadow-blue-500/50 "
+              />
+        </div>
+      
+        <!-- Title -->
+        <div class="flex px-2">
+          <div class=" bg-primary w-4 rounded"></div>
+          <div class="text-md text-primary font-bold ml-2">Categories</div>
+        </div>
+        <!-- Category -->
+        <div class="flex flex-wrap justify-between p-2 w-fit rounded-md mb-4 cursor-pointer">
+          <div v-for="category in categories"
+          class="p-2 text-sm sm:text-base  hover:border-b-2 border-primary uppercase" 
+          :class="{'border-b-2 ': selectedCategory === category}" @click="selectCategory(category)" >{{category}}</div>
         </div>
        
-      </div>
+        <!-- Title -->
+        <div class="flex p-2 mb-2">
+          <div class=" bg-primary w-4 rounded"></div>
+          <div class="text-md text-primary font-bold ml-2 py-1">Featured Products</div>
+        </div>
+ 
+        <!-- Product Grid -->
+        <div  class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" >
+          <ProductCard v-for="product in products" :key="product.id" :product="product"></ProductCard>
+        </div>
+
       </div>
   </div>
+  <Footer/>
 </template>
 
 <style scoped>
