@@ -11,13 +11,20 @@
               <span class="text-primary font-bold">RM{{ product.price }}</span>
               <button @click="cartStore.increment" class="bg-secondary-default text-white px-1.5 py-1 rounded text-sm hover:bg-green-500" >+<i class="fa fa-shopping-cart" aria-hidden="true"></i></button>
             </div>
-      
           </div>
     </div>
+
+    <!-- Toast container -->
+    <ToastContainer />
 </template>
 <script>
+import ToastContainer from "@/components/commons/ToastContainer.vue"
 import {useCartStore} from '@/stores/cart'
+
 export default{
+  components:{
+    ToastContainer
+  },
   props:{
     product:{
         type:Object,
@@ -32,6 +39,3 @@ export default{
 }
 
 </script>
-<style lang="">
-    
-</style>
