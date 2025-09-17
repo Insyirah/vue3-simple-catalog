@@ -9,33 +9,25 @@
 
             <div class="flex items-center justify-between">
               <span class="text-primary font-bold">RM{{ product.price }}</span>
-              <button @click="addCard" class="bg-secondary-default text-white px-1.5 py-1 rounded text-sm hover:bg-green-500" >+<i class="fa fa-shopping-cart" aria-hidden="true"></i></button>
+              <button @click="cartStore.increment" class="bg-secondary-default text-white px-1.5 py-1 rounded text-sm hover:bg-green-500" >+<i class="fa fa-shopping-cart" aria-hidden="true"></i></button>
             </div>
       
           </div>
     </div>
 </template>
 <script>
+import {useCartStore} from '@/stores/cart'
 export default{
   props:{
     product:{
         type:Object,
         required:true
     },
-    count:{
-      type:Number,
-      default:0
-    }
   },
-  setup(props,context){ 
-    const addCard = () =>{
-      context.emit('add-card',{
-        count:3
-      })
+  setup(){
+    const cartStore = useCartStore()
 
-      return addCard
-    }
-    
+    return {cartStore}
   }
 }
 

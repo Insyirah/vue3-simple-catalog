@@ -1,29 +1,23 @@
 <script>
 import axios from "axios";
 import {ref,onMounted, computed, watch} from 'vue';
-import Navbar from "../components/layouts/Navbar.vue";
 import ProductCard from "../components/layouts/ProductCard.vue";
-import Footer from "../components/layouts/Footer.vue";
 import loader from '@/utils/loader';
 
 export default{
   name:'Home',
   components:{
     ProductCard,
-    Navbar,
-    Footer
   },
 
   setup() {
+
     // API data
     const products = ref([]);
     const categories = ref([]);
 
     let selectedCategory = ref('');
     const searchKeyword = ref('');
-
-    const count = ref(0);
-
 
     onMounted(async() => {
       // Fetch product
