@@ -1,6 +1,6 @@
 <template lang="">
     <!-- Header -->
-    <header class="bg-white-60 p-4 flex flex-wrap justify-between items-center border  border-primary px-10 ">
+    <header class="bg-white-60 p-4 flex flex-wrap justify-between items-center border-b  border-primary px-10 ">
       
     <!-- Title -->
     <RouterLink to="/"><h1 class="text-xl font-bold text-secondary-default">My Catalog</h1></RouterLink>
