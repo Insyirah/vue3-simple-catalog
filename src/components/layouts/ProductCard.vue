@@ -9,7 +9,7 @@
 
             <div class="flex items-center justify-between">
               <span class="text-primary font-bold">RM{{ product.price }}</span>
-              <button class="bg-secondary-default text-white px-1.5 py-1 rounded text-sm hover:bg-green-500" >+<i class="fa fa-shopping-cart" aria-hidden="true"></i></button>
+              <button @click="addCard" class="bg-secondary-default text-white px-1.5 py-1 rounded text-sm hover:bg-green-500" >+<i class="fa fa-shopping-cart" aria-hidden="true"></i></button>
             </div>
       
           </div>
@@ -21,7 +21,21 @@ export default{
     product:{
         type:Object,
         required:true
+    },
+    count:{
+      type:Number,
+      default:0
     }
+  },
+  setup(props,context){ 
+    const addCard = () =>{
+      context.emit('add-card',{
+        count:3
+      })
+
+      return addCard
+    }
+    
   }
 }
 
