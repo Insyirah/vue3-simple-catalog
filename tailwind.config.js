@@ -6,12 +6,12 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#476EAE', // main primary
+          DEFAULT: '#5D2F77', // main primary
           light: '#3B82F6',   // optional lighter shade
           dark: '#1E40AF',    // optional darker shade
         },
         secondary:{
-          default:'#48B3AF'
+          default:'#E45A92'
         }
       },
     },
